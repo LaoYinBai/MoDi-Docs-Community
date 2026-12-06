@@ -12,17 +12,21 @@
 
 ### Windows
 
-- `windows/MoDi.App.Contracts/`：平台无关契约、状态与连接抽象。
-- `windows/MoDi.Presentation/`：Avalonia 界面和交互状态。
-- `windows/MoDi.Desktop/`：桌面组合根、平台服务、网络、音频和生命周期。
-- `windows/*Tests/`：行为测试和架构边界测试。
+- `windows/MoDi.App.Contracts/`：平台无关公共插件、状态与连接契约（`MoDi.Plugin.Sdk`）。
+- `windows/MoDi.Runtime/` & `windows/MoDi.Plugin.Hosting/`：最小运行时、受控资源作用域、包解析准入与可回收插件宿主。
+- `windows/MoDi.Peers/`、`MoDi.Sessions/`、`MoDi.State/`：设备发现事实、会话拓扑与原子状态存储。
+- `windows/MoDi.Protocol.Adapter/`：对批准协议二进制（`0.1.1`）的受控适配层。
+- `windows/MoDi.Transports.*` & `windows/MoDi.Plugins.Audio*`：正交四链路与独立音频管线。
+- `windows/MoDi.Presentation/` & `windows/MoDi.Desktop/`：Avalonia 水墨界面、桌面组合根与平台入口。
+- `windows/*.Tests/`：单元行为测试与 `MoDi.Architecture.Tests` 依赖隔离门禁。
 
 ### Android
 
-- `android/app/src/main/java/com/modi/connect/core/`：核心契约与协议适配。
-- `android/app/src/main/java/com/modi/connect/links/`：各传输链路实现。
-- `android/app/src/main/java/com/modi/connect/ui/`：Compose 界面和面向 UI 的运行时入口。
-- `android/app/src/test/`、`android/app/src/androidTest/`：本地与设备测试。
+- `android/core-contracts/`、`core-runtime/`、`plugin-hosting/`：平台无关契约、最小运行时与静态包准入/DEX 装载器。
+- `android/core-peers/`、`core-sessions/`、`core-state/`、`protocol-adapter/`：发现事实、会话拓扑、原子存储与协议二进制适配。
+- `android/transport-lan-android/`、`transport-p2p-android/`、`transport-bluetooth-android/`、`transport-usb/`：四条物理链路独立模块（互不交叉引用）。
+- `android/audio-pipeline/`、`audio-platform-android/`：Opus 编码管线与平台采集适配。
+- `android/ui-*` & `android/app/`：Compose 界面、UI 契约与 Android 组合根（`NextCoreCaptureService` 等）。
 
 ### 双端共享资源
 
