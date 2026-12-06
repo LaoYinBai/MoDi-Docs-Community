@@ -16,7 +16,7 @@
 
 1. **local**：本地业务无需 Peer/Session；每个实例通过 `IResourceScope` 登记工作与清理，不接触共享连接所有权。
 2. **provider**：按清单声明 `providedServices`，用 `IServicePublisher` 提供服务，消费者只拿自己的 `IServiceLease`。角色声明不能自封官方核心。
-3. **peer**：可编译和打包的多端业务骨架；在协议准入前明确拒绝 Start，不虚构认证、Channel 或报文，不向未知设备发连接请求。
+3. **peer**：可编译和打包的多端业务骨架（支持 `IChannelFactory` 通用通道与可选 `allowedProviders` 受限链路策略）；在协议准入前明确拒绝 Start，不虚构认证、Channel 或报文，不向未知设备发连接请求。
 
 `deployment` 单/多端声明与运行 local/peer scope 正交。依赖/权限/远端要求是声明，不是自动取得授权或替用户同意安装。
 已验证同步控制服务；异步/流式任意服务契约不是当前支持面。插件的异步业务工作通过 owner scope 管理。
