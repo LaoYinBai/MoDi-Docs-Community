@@ -3,7 +3,11 @@
 这是墨堤面向社区公开的文档仓库，服务于使用者、贡献者和自行构建社区版的开发者。
 
 - [公开架构概览](architecture/ARCHITECTURE.md)：双端模块、职责边界和贡献约束。
+- [插件架构与本地 SDK 预览](plugins/README.md)：NextCore 2.0 微内核插件宿主能力、本地样例与预览期边界说明。
+- [移动端社区移植参考（iOS / HarmonyOS）](porting/MOBILE-PORTING.md)：以官方 `android/` 为基准的移动端分层映射与验收规范。
+- [桌面端社区移植参考（macOS / Linux）](porting/DESKTOP-PORTING.md)：以官方 `windows/` 为基准的跨平台模块复用与平台适配规范。
 - [版本与社区发布规则](release/VERSIONING.md)：统一版本源、SemVer、Build 映射和 GitHub Release 约定。
+- [安全策略](SECURITY.md)：漏洞私密披露通道与插件隔离边界声明。
 - [应用源码](https://github.com/LaoYinBai/MoDi-Connect)：Windows 与 Android 应用的公开开发真源。
 
 ## 公开边界

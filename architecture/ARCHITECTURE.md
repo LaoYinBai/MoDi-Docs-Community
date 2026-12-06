@@ -25,7 +25,7 @@
 - `android/core-contracts/`、`core-runtime/`、`plugin-hosting/`：平台无关契约、最小运行时与静态包准入/DEX 装载器。
 - `android/core-peers/`、`core-sessions/`、`core-state/`、`protocol-adapter/`：发现事实、会话拓扑、原子存储与协议二进制适配。
 - `android/transport-lan-android/`、`transport-p2p-android/`、`transport-bluetooth-android/`、`transport-usb/`：四条物理链路独立模块（互不交叉引用）。
-- `android/audio-pipeline/`、`audio-platform-android/`：Opus 编码管线与平台采集适配。
+- `android/audio-pipeline/`、`audio-plugin/`、`audio-platform-android/`：Opus 编码管线、音频业务插件与平台采集适配。
 - `android/ui-*` & `android/app/`：Compose 界面、UI 契约与 Android 组合根（`NextCoreCaptureService` 等）。
 
 ### 双端共享资源
